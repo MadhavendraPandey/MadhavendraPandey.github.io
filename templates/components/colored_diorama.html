@@ -7,7 +7,7 @@
   {% if kind == 'terminal' %}<svg class="terminal-wave" viewBox="0 0 140 60"><path d="M5 34h27l10-15 14 30 16-38 12 23h48"/></svg>{% endif %}
 </div>
 {%- endmacro %}
-<figure class="colored-diorama colored-diorama--{{ diorama_kind }}" {% if diorama_static|default(false) %}aria-hidden="true"{% else %}data-colored-diorama{% endif %} data-turn="0" data-active="false">
+<figure class="colored-diorama colored-diorama--{{ diorama_kind }}" {% if diorama_static|default(true) %}aria-hidden="true"{% else %}data-colored-diorama{% endif %} data-turn="0" data-active="false">
   <div class="diorama-stage" data-sculpture-stage aria-hidden="true">
     <div class="diorama-shadow"></div>
     <div class="diorama-world">
@@ -43,7 +43,7 @@
     {% endif %}
     </div>
   </div>
-  {% if not diorama_static|default(false) %}
+  {% if not diorama_static|default(true) %}
   {% set model_actions = {'vault': ['Open vault', 'Close vault'], 'archive': ['Fan pages', 'Stack pages'], 'terminal': ['Trace signal', 'Reset screen'], 'signal': ['Send pulse', 'Reset signal'], 'core': ['Lift core', 'Seat core'], 'message': ['Open note', 'Close note']} %}
   <figcaption><span>{{ diorama_caption }}</span><span class="model-controls"><button class="graphic-turn" type="button" data-diorama-turn aria-label="Turn the {{ diorama_caption|lower }} illustration" hidden>Turn view</button><button class="graphic-turn model-action" type="button" data-model-action data-closed-label="{{ model_actions[diorama_kind][0] }}" data-open-label="{{ model_actions[diorama_kind][1] }}" aria-pressed="false" hidden>{{ model_actions[diorama_kind][0] }}</button></span></figcaption>
   {% endif %}

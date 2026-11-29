@@ -273,8 +273,7 @@ export function initCinematicCore() {
   }
   function requestRender(){if(renderer&&visible&&!document.hidden&&!lost&&!frame)frame=requestAnimationFrame(render);}
   function reveal(){
-    root.classList.add('is-rendered');root.querySelector('[data-cinema-angle]').hidden=false;root.querySelector('[data-cinema-hint]').hidden=false;
-    root.querySelector('[data-cinema-hint]').textContent=motion.matches?'Drag sideways to inspect.':'Scroll to open. Drag to inspect.';
+    root.classList.add('is-rendered');
   }
   function initialize(){
     if(initialized)return;initialized=true;
@@ -287,7 +286,7 @@ export function initCinematicCore() {
   },{rootMargin:'150px'});observer.observe(root);
   new MutationObserver(()=>{
     const pose=poses[section.dataset.lensActive]||poses.build;
-    manual=true;root.querySelector('[data-cinema-hint]').textContent='Drag sideways to inspect.';
+    manual=true;
     targetOpen=pose[0];targetYaw=pose[1]+angle;requestRender();
   }).observe(section,{attributes:true,attributeFilter:['data-lens-active']});
   new MutationObserver(requestRender).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -295,7 +294,6 @@ export function initCinematicCore() {
   addEventListener('scroll',()=>{if(!motion.matches)requestRender();},{passive:true});
   document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);frame=0;last=0;requestRender();});
   motion.addEventListener('change',()=>{last=0;requestRender();});
-  root.querySelector('[data-cinema-angle]').addEventListener('click',()=>{angle+=Math.PI/4;targetYaw+=Math.PI/4;requestRender();});
   canvas.addEventListener('pointerdown',event=>{
     if(event.button!==0)return;drag={id:event.pointerId,x:event.clientX,y:event.clientY,yaw:targetYaw,active:false};
   });
@@ -314,7 +312,6 @@ export function initCinematicCore() {
   canvas.addEventListener('pointerleave',()=>{if(drag&&!drag.active)end();});addEventListener('blur',end);
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();lost=true;cancelAnimationFrame(frame);frame=0;root.classList.remove('is-rendered');
-    root.querySelector('[data-cinema-angle]').hidden=true;root.querySelector('[data-cinema-hint]').hidden=true;
   });
   canvas.addEventListener('webglcontextrestored',()=>{
     lost=false;initialized=false;renderer=null;initialize();

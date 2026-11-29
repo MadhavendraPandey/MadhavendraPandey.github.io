@@ -108,9 +108,6 @@ function initTopology(root) {
     requestRender();
   }, {passive: true});
   root.addEventListener('pointerleave', () => { pointer = 0; requestRender(); });
-  const turn = root.querySelector('[data-topology-turn]');
-  turn.hidden = false;
-  turn.addEventListener('click', () => { angle += Math.PI / 4; refresh(); });
   root.classList.add('is-enhanced');
   refresh();
 }
