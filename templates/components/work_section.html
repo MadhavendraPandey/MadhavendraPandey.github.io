@@ -5,11 +5,7 @@
       {% if work_page|default(false) %}<h1 id="work-title">Selected work</h1>{% else %}<h2 id="work-title">Selected work</h2>{% endif %}
       <p>Local tools, security questions, and the systems behind them.</p>
     </div>
-    {% if work_page|default(false) %}
-      <span class="work-heading-note">Built, building, and exploring.</span>
-    {% else %}
-      {% include 'components/side_sculptures.html' %}
-    {% endif %}
+    <span class="work-heading-note">Built, building, and exploring.</span>
   </div>
   {% if work_page|default(false) %}
   <div class="work-tools" data-project-tools hidden>
