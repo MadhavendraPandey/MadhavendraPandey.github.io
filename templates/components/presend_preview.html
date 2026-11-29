@@ -7,7 +7,7 @@
   </div>
   <div class="sample-review">
     <p class="eyebrow">PreSend · Local review</p>
-    {% set preview_heading = 'h3' if work_page|default(false) else 'h4' %}
+    {% set preview_heading = preview_heading|default('h3' if work_page|default(false) else 'h4') %}
     <{{ preview_heading }} id="presend-preview-title" data-sample-title>A pause before it leaves.</{{ preview_heading }}>
     <p class="sample-explanation" data-sample-status role="status" aria-live="polite">Keep the useful context. Take a second look at the personal details.</p>
     <div class="sample-controls" data-sample-controls hidden>

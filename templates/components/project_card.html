@@ -1,4 +1,4 @@
-<article class="project-entry">
+<article class="project-entry" data-project-status="{{ project.status }}" data-project-search="{{ project.title }} {{ project.tagline }} {{ project.stack|join(' ') }} {{ project.summary }}">
 <a class="project-card" data-pet-context="project" data-pet-id="{{ project.slug }}" href="/projects/{{ project.slug }}" aria-labelledby="title-{{ project.slug }}" data-pet-project="{{ project.pet.model_dump()|tojson|forceescape }}">
   <div class="project-title">
     {% set heading_tag = 'h2' if work_page|default(false) else 'h3' %}

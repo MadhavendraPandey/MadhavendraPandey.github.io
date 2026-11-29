@@ -1,4 +1,4 @@
-<section {% if section.type == 'architecture' %}data-pet-context="architecture"{% endif %} class="project-section" data-pet-section="{{ 'architecture' if section.type == 'architecture' else 'detail' }}">
+<section id="{{ section_id }}" {% if section.type == 'architecture' %}data-pet-context="architecture"{% endif %} class="project-section" data-pet-section="{{ 'architecture' if section.type == 'architecture' else 'detail' }}">
   <div class="section-label eyebrow">
     {{ section.eyebrow }}
   </div>

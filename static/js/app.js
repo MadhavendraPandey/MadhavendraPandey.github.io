@@ -2,10 +2,12 @@ import {initLightPanels} from './light-panel.js';
 import {initScroll} from './scroll.js';
 import {initKeycap} from './keycap.js?v=19';
 import {initProjectPreviews} from './project-preview.js?v=1';
+import {initSiteElements} from './site-elements.js?v=1';
 
 initLightPanels();
 initKeycap();
 initProjectPreviews();
+initSiteElements();
 // Defer until the optional GSAP scripts have finished loading or failed.
 if (document.readyState === 'complete') initScroll();
 else window.addEventListener('load', initScroll, {once: true});
