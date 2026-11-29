@@ -8,8 +8,8 @@
     <title>{% block title %}Madhavendra Pandey — AI Security & Software Systems{% endblock %}</title>
     <meta name="description" content="{% block description %}Selected projects by Madhavendra Pandey. Building and understanding systems across AI security, backend engineering, and local AI.{% endblock %}">
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-    {% for sheet in ['base', 'layout', 'components', 'elements', 'graphics', 'color-objects', 'animations'] %}
-      <link rel="stylesheet" href="/static/css/{{ sheet }}.css?v=40">
+    {% for sheet in ['base', 'layout', 'components', 'elements', 'graphics', 'color-objects', 'interactions', 'animations'] %}
+      <link rel="stylesheet" href="/static/css/{{ sheet }}.css?v=41">
     {% endfor %}
     {% block styles %}
     {% endblock %}
@@ -19,7 +19,7 @@
     </script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js">
     </script>
-    <script type="module" src="/static/js/app.js?v=27">
+    <script type="module" src="/static/js/app.js?v=28">
     </script>
   {% if pet_enabled %}<script type="module" src="/static/js/pet.js?v=22"></script>{% endif %}
   </head>

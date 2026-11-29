@@ -32,6 +32,23 @@
   line-height: 1.6;
   letter-spacing: 0;
 }
+.intro-signed-name { display: inline-block; position: relative; padding-bottom: 8px; }
+.intro-signature { position: absolute; left: 3px; bottom: -5px; width: 100%; height: 15px; fill: none; stroke: #88cbb3; stroke-width: 3; stroke-linecap: round; }
+[data-theme="light"] .intro-signature { stroke: #398a74; }
+.intro-surname { color: #91d4bb; }
+[data-theme="light"] .intro-surname { color: #347c68; }
+.intro-object { position: relative; }
+.hero-mode-rail { position: absolute; top: 590px; left: 50%; transform: translateX(-50%); display: flex; width: min(290px, 100%); justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.hero-mode-rail[hidden] { display: none; }
+.hero-mode-rail::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: #87bbaa; transform: scaleX(var(--hero-progress, 0)); transform-origin: 0 50%; pointer-events: none; }
+.hero-mode-rail button { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--font-small); cursor: pointer; }
+.hero-mode-rail button::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: #7b9fdb; }
+.hero-mode-rail button:nth-child(2)::before { background: #db8c78; }.hero-mode-rail button:nth-child(3)::before { background: #81bba7; }
+.hero-mode-rail button[aria-pressed="true"] { color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-signature path { stroke-dasharray: 700; animation: sign-intro .9s .2s ease-out both; }
+  @keyframes sign-intro { from { stroke-dashoffset: 700; } to { stroke-dashoffset: 0; } }
+}
 .intro h1 {
   font-size: clamp(72px, 5.8vw, 92px);
   font-weight: 700;
@@ -204,6 +221,7 @@
   .intro { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); column-gap: 12px; }
   .intro-copy { margin-top: 150px; }
   .keycap-object { --key-scale: 1.2; }
+  .hero-mode-rail { top: 500px; }
   .keycap-enhanced { overflow: clip; }
 }
 @media (max-width: 900px) {
@@ -217,6 +235,7 @@
   .intro-object { margin-top: 0; }
   .keycap-scene { width: min(100%, 550px); height: 470px; }
   .keycap-object { top: -50px; --key-scale: 1.3; }
+  .hero-mode-rail { top: 500px; }
   .keycap-shadow { bottom: 48px; }
   .home-note { grid-template-columns: 1fr; gap: 20px; margin-top: 40px; padding-top: 32px; }
 }
@@ -230,6 +249,7 @@
   .intro-discipline { margin-top: 14px; font-size: 14px; }
   .keycap-scene { width: 100%; height: 325px; }
   .keycap-object { top: -90px; --key-scale: .82; }
+  .hero-mode-rail { top: 318px; }
   .keycap-shadow { width: 72%; height: 24px; bottom: 36px; filter: blur(17px); }
 }
 @media (prefers-reduced-motion: reduce) {

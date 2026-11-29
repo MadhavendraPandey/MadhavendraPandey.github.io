@@ -124,5 +124,13 @@ export function initGraphics() {
     turn.addEventListener('click', () => {
       root.dataset.turn = String((Number(root.dataset.turn) + 1) % 3);
     });
+    const action = root.querySelector('[data-model-action]');
+    action.hidden = false;
+    action.addEventListener('click', () => {
+      const active = root.dataset.active !== 'true';
+      root.dataset.active = String(active);
+      action.setAttribute('aria-pressed', String(active));
+      action.textContent = active ? action.dataset.openLabel : action.dataset.closedLabel;
+    });
   });
 }

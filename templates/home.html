@@ -1,17 +1,22 @@
 {% extends 'base.html' %}
-{% block styles %}<link rel="stylesheet" href="/static/css/pages/home.css?v=36">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/pages/home.css?v=37">{% endblock %}
 {% block content %}
 <div class="hero-scroll">
   <section class="container intro" aria-labelledby="intro-title">
     <div class="intro-copy">
-      <p class="intro-greeting">Hi,<br>I'm Madhav.<span class="intro-context">Security, AI, and the software in between.</span></p>
+      <p class="intro-greeting">Hi,<br><span class="intro-signed-name">I'm Madhav.<svg class="intro-signature" viewBox="0 0 500 22" preserveAspectRatio="none" aria-hidden="true"><path d="M8 15C122 3 267 3 488 12M291 17l178-1"/></svg></span><span class="intro-context">Security, AI, and the software in between.</span></p>
       <div class="intro-identity">
-        <h1 id="intro-title" data-pet-context="identity">MADHAVENDRA<br>PANDEY</h1>
+        <h1 id="intro-title" data-pet-context="identity">MADHAVENDRA<br><span class="intro-surname">PANDEY</span></h1>
         <p class="intro-discipline">Security / AI / Software Systems</p>
       </div>
     </div>
     <div class="intro-object">
       {% include 'components/keycap.html' %}
+      <nav class="hero-mode-rail" aria-label="Choose a keycap moment" data-hero-modes hidden>
+        <button type="button" data-hero-phase="0" aria-pressed="true">Build</button>
+        <button type="button" data-hero-phase="0.53" aria-pressed="false">Break</button>
+        <button type="button" data-hero-phase="1" aria-pressed="false">Secure</button>
+      </nav>
     </div>
   </section>
 </div>

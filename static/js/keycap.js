@@ -10,6 +10,8 @@ export function initKeycap() {
   const discipline = hero?.querySelector('.intro-discipline');
   if (!hero || !intro || !scene || !key || !greeting || !identity || !discipline) return;
   const model = initKeycapModel(scene, key);
+  const modeRail = hero.querySelector('[data-hero-modes]');
+  const modeButtons = [...hero.querySelectorAll('[data-hero-phase]')];
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const compact = window.matchMedia('(max-width: 900px)');
@@ -44,6 +46,9 @@ export function initKeycap() {
     const easing = motion.matches ? 1 : .18;
     currentProgress += (scrollProgress - currentProgress) * easing;
     const progress = currentProgress;
+    const moment = progress < .32 ? 0 : progress < .78 ? 1 : 2;
+    modeRail?.style.setProperty('--hero-progress', String(progress));
+    modeButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === moment)));
     const greetingMove = smooth(.2, .5, progress);
     const greetingFade = compact.matches ? smooth(.34, .49, progress) : smooth(.43, .58, progress);
     const nameEnter = smooth(.3, .65, progress);
@@ -82,5 +87,12 @@ export function initKeycap() {
   window.addEventListener('resize', updateScroll);
   motion.addEventListener('change', updateScroll);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateScroll(); });
+  modeButtons.forEach(button => button.addEventListener('click', () => {
+    if (motion.matches) return;
+    const travel = Math.max(1, hero.getBoundingClientRect().height - intro.getBoundingClientRect().height);
+    window.scrollTo({top: travel * Number(button.dataset.heroPhase), behavior: 'smooth'});
+  }));
+  if (modeRail) modeRail.hidden = motion.matches;
+  motion.addEventListener('change', () => { if (modeRail) modeRail.hidden = motion.matches; });
   updateScroll();
 }
