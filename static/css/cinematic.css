@@ -1,0 +1,36 @@
+/* A physical object on the existing page, with no extra background treatment. */
+.lens-layout--cinematic { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.engineering-lens .section-heading h2 { font-size: clamp(32px, 4.5vw, 56px); letter-spacing: -.045em; }
+.lens-layout--cinematic .lens-copy { position: relative; z-index: 1; }
+.lens-layout--cinematic .lens-copy .lens-panel { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); gap: 48px; min-height: 210px; padding: 34px 0 0; border-top: 1px solid var(--border); }
+.lens-layout--cinematic .lens-copy .lens-panel[hidden] { display: none; }
+.lens-layout--cinematic .lens-panel h3 { max-width: 300px; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -.035em; }
+.lens-layout--cinematic .lens-panel p { max-width: 540px; font-size: 14px; line-height: 1.8; }
+.cinematic-core { min-width: 0; margin: 0; order: -1; }
+.cinematic-stage { position: relative; height: clamp(540px, 53vw, 720px); isolation: isolate; }
+.cinematic-canvas { display: none; width: 100%; height: 100%; touch-action: pan-y; }
+.cinematic-core.is-rendered .cinematic-canvas { display: block; cursor: grab; }
+.cinematic-core.is-dragging .cinematic-canvas { cursor: grabbing; }
+.cinematic-core.is-rendered .cinematic-fallback { display: none; }
+.cinematic-fallback { padding-top: 70px; }
+.cinematic-kicker { position: absolute; top: 24px; left: 24px; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
+.cinematic-core figcaption { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 24px 20px; color: var(--text); font-size: 12px; line-height: 1.6; }
+.cinematic-core .cinematic-hint { display: block; color: var(--muted); }
+.cinematic-core [hidden] { display: none; }
+.cinematic-core .graphic-turn { flex-shrink: 0; min-height: 36px; }
+.cinematic-core .graphic-turn:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
+@media (max-width: 900px) {
+  .lens-layout--cinematic { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cinematic-stage { height: 540px; }
+  .cinematic-core figcaption { padding-inline: 12px; }
+  .cinematic-kicker { left: 12px; }
+}
+@media (max-width: 650px) {
+  .lens-layout--cinematic { grid-template-columns: minmax(0, 1fr); }
+  .lens-layout--cinematic .lens-copy .lens-panel { grid-template-columns: minmax(0, 1fr); gap: 8px; min-height: 270px; padding-top: 24px; }
+  .lens-layout--cinematic .lens-panel h3, .lens-layout--cinematic .lens-panel p { max-width: none; }
+  .cinematic-stage { height: 420px; }
+  .cinematic-kicker { top: 12px; left: 0; }
+  .cinematic-core figcaption { padding-inline: 0; }
+  .cinematic-fallback { padding-top: 0; }
+}

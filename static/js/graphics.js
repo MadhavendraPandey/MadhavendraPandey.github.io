@@ -57,7 +57,7 @@ function initTopology(root) {
     if (theme !== currentTheme) {
       theme = currentTheme;
       const style = getComputedStyle(document.documentElement);
-      palette = {ink: style.getPropertyValue('--text').trim(), copper: theme === 'light' ? '#7356ac' : '#b29be8', mint: theme === 'light' ? '#2f8876' : '#7bd3bb'};
+      palette = {ink: style.getPropertyValue('--text').trim(), copper: style.getPropertyValue('--accent-violet').trim(), mint: style.getPropertyValue('--accent-mint').trim()};
     }
     const bounds = canvas.getBoundingClientRect();
     const ratio = Math.min(devicePixelRatio || 1, 2);
