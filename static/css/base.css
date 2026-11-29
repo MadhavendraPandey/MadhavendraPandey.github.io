@@ -8,7 +8,7 @@
 
 :root {
   --bg: #0C0C0C;
-  --surface: #152033;
+  --surface: #111111;
   --heading: #5B8DEF;
   --text: #F1F5F9;
   --muted: #94A3B8;
@@ -16,9 +16,9 @@
   --cta-ink: #0B111E;
   --cta-hover: #E76869;
   --link: #F0797A;
-  --border: #2A3A51;
-  --control-border: #64748B;
-  --surface-hover: #1C2A40;
+  --border: #2A2A29;
+  --control-border: #737373;
+  --surface-hover: #171717;
   --accent-blue: var(--heading);
   --accent-mint: var(--heading);
   --accent-coral: var(--link);
