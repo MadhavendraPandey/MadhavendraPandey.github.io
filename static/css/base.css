@@ -21,7 +21,7 @@
   --surface: #eeede8;
   --text: #20201e;
   --muted: #63635e;
-  --border: #d5d4ce;
+  --border: #bfbbb1;
   --surface-hover: #e7e6df;
   color-scheme: light;
 }
@@ -62,7 +62,7 @@ a:hover {
   color: #111;
 }
 
-h1, h2, h3, p, figure {
+h1, h2, h3, h4, p, figure {
   margin: 0;
 }
 

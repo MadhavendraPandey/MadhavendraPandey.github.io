@@ -1,7 +1,9 @@
-<a class="project-card light-panel" data-pet-context="project" data-pet-id="{{ project.slug }}" href="/projects/{{ project.slug }}" aria-labelledby="title-{{ project.slug }}" data-pet-project="{{ project.pet.model_dump()|tojson|forceescape }}">
+<article class="project-entry">
+<a class="project-card" data-pet-context="project" data-pet-id="{{ project.slug }}" href="/projects/{{ project.slug }}" aria-labelledby="title-{{ project.slug }}" data-pet-project="{{ project.pet.model_dump()|tojson|forceescape }}">
   <div class="project-title">
-    <h3 id="title-{{ project.slug }}">{{ project.title }}</h3>
-    <span class="project-status">{{ project.status }}</span>
+    {% set heading_tag = 'h2' if work_page|default(false) else 'h3' %}
+    <{{ heading_tag }} id="title-{{ project.slug }}">{{ project.title }}</{{ heading_tag }}>
+    <span class="project-status">{{ project.year }} · {{ project.status }}</span>
   </div>
   <div class="project-info">
     <p>{{ project.tagline }}</p>
@@ -9,5 +11,20 @@
       {% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}
     </ul>
   </div>
-  <span class="project-arrow" aria-hidden="true">↗</span>
+  <span class="project-arrow" aria-hidden="true">Read project <span>↗</span></span>
 </a>
+{% if project.slug == 'presend' %}
+  {% include 'components/presend_preview.html' %}
+{% else %}
+  {% set architecture = project.sections|selectattr('type', 'equalto', 'architecture')|first %}
+  {% if architecture %}
+  <details class="project-outline">
+    <summary>System outline <span aria-hidden="true">+</span></summary>
+    <div class="project-outline-body">
+      <p>{{ architecture.title }}</p>
+      <ol>{% for step in architecture.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+    </div>
+  </details>
+  {% endif %}
+{% endif %}
+</article>

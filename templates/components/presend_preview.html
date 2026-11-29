@@ -1,0 +1,18 @@
+<section class="presend-preview" data-presend-preview aria-labelledby="presend-preview-title">
+  <div class="sample-message">
+    <p class="eyebrow">A message before send</p>
+    <p class="sample-original" data-sample-original>Summarize this incident report.<br>Customer: <mark>Alex Morgan</mark><br>Contact: <mark>alex@example.test</mark></p>
+    <p class="sample-safe" data-sample-safe hidden>Summarize this incident report.<br>Customer: [person]<br>Contact: [contact]</p>
+    <span class="sample-caption">Illustrative preview using a fixed sample.</span>
+  </div>
+  <div class="sample-review">
+    <p class="eyebrow">PreSend · Local review</p>
+    {% set preview_heading = 'h3' if work_page|default(false) else 'h4' %}
+    <{{ preview_heading }} id="presend-preview-title" data-sample-title>A pause before it leaves.</{{ preview_heading }}>
+    <p class="sample-explanation" data-sample-status role="status" aria-live="polite">Keep the useful context. Take a second look at the personal details.</p>
+    <div class="sample-controls" data-sample-controls hidden>
+      <button class="sample-action" type="button" data-sample-action>Review sample</button>
+      <span class="sample-step" data-sample-step>Original message</span>
+    </div>
+  </div>
+</section>

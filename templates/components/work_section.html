@@ -1,7 +1,11 @@
 <section id="work" data-pet-section="projects" class="container {{ 'editorial-page' if work_page|default(false) else 'work-section' }}" aria-labelledby="work-title">
   <div class="section-heading">
-    <h2 id="work-title">Selected work</h2>
-    <p>Independent projects, in progress.</p>
+    <div class="work-heading-copy">
+      <p class="eyebrow">{{ 'Projects & experiments' if work_page|default(false) else 'Projects' }}</p>
+      {% if work_page|default(false) %}<h1 id="work-title">Selected work</h1>{% else %}<h2 id="work-title">Selected work</h2>{% endif %}
+      <p>Local tools, security questions, and the systems behind them.</p>
+    </div>
+    <span class="work-heading-note">Built, building, and exploring.</span>
   </div>
   <div class="project-list">
     {% for project in projects %}
@@ -10,4 +14,7 @@
       <p>New work is taking shape. Check back soon.</p>
     {% endfor %}
   </div>
+  {% if not work_page|default(false) %}
+    <div class="work-all"><a class="text-link" href="/work">Explore all work</a></div>
+  {% endif %}
 </section>

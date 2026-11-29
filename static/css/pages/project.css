@@ -126,6 +126,9 @@ figcaption {
 }
 
 .project-end-link--github {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-align: right;
 }
 
@@ -142,7 +145,10 @@ figcaption {
 
   .project-end {
     align-items: flex-start;
+    flex-wrap: wrap;
   }
+
+  .project-end-link--github { text-align: left; }
 
   .project-header {
     padding-top: 40px;
