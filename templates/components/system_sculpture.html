@@ -1,0 +1,19 @@
+<figure class="system-sculpture" data-system-sculpture>
+  <div class="sculpture-stage" data-sculpture-stage aria-hidden="true">
+    <div class="sculpture-shadow"></div>
+    <div class="sculpture-object">
+      {% for label in ['DATA', 'CONTEXT', 'DECISION'] %}
+      <div class="circuit-layer circuit-layer--{{ loop.index }}">
+        <div class="circuit-top">
+          <svg class="circuit-traces" viewBox="0 0 240 180" fill="none"><g stroke="currentColor" stroke-width="1.3"><path d="M16 36h47l24 24h25m-96 0h34l26 26h36M16 120h40l24-24h32M224 36h-42l-25 25h-24m91 82h-52l-23-23h-16M28 160v-16l32-32h52M204 16v22l-37 37h-34M112 16v31m21 85v32"/></g><g fill="currentColor"><circle cx="16" cy="36" r="3"/><circle cx="16" cy="60" r="3"/><circle cx="16" cy="120" r="3"/><circle cx="224" cy="36" r="3"/><circle cx="224" cy="143" r="3"/><circle cx="28" cy="160" r="3"/><circle cx="204" cy="16" r="3"/></g></svg>
+          <div class="circuit-chip"><span>{{ label }}</span></div>
+          <span class="circuit-fastener circuit-fastener--a"></span><span class="circuit-fastener circuit-fastener--b"></span><span class="circuit-fastener circuit-fastener--c"></span><span class="circuit-fastener circuit-fastener--d"></span>
+        </div>
+        <div class="circuit-front"></div><div class="circuit-right"></div><div class="circuit-back"></div><div class="circuit-left"></div>
+      </div>
+      {% endfor %}
+      <div class="circuit-connector circuit-connector--a"></div><div class="circuit-connector circuit-connector--b"></div>
+    </div>
+  </div>
+  <figcaption>Data → context → decision<span>A layered view of a system.</span></figcaption>
+</figure>

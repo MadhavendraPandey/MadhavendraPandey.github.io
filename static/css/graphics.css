@@ -1,0 +1,70 @@
+.lens-layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 44px; align-items: center; }
+.lens-layout .lens-panel { display: block; }
+.lens-layout .lens-panel[hidden] { display: none; }
+.lens-layout .lens-panel h3 { max-width: 360px; margin-bottom: 18px; font-size: 26px; line-height: 1.25; }
+.lens-layout .lens-panel p { max-width: 440px; }
+.lens-layout .lens-panel + .lens-panel { margin-top: 28px; }
+.lens-layout .lens-copy .lens-panel { min-height: 250px; }
+[data-engineering-lens][data-enhanced] .lens-layout .lens-panel { margin-top: 0; }
+.system-sculpture { --layer-gap: 34px; --pose-x: 58deg; --pose-z: -32deg; margin: 0; }
+[data-lens-active="break"] .system-sculpture { --layer-gap: 84px; --pose-x: 52deg; --pose-z: -22deg; }
+[data-lens-active="secure"] .system-sculpture { --layer-gap: 48px; --pose-x: 64deg; --pose-z: -42deg; }
+.sculpture-stage { position: relative; height: 340px; perspective: 900px; }
+.sculpture-object { position: absolute; width: 240px; height: 180px; top: 70px; left: calc(50% - 120px); transform-style: preserve-3d; transform: rotateX(calc(var(--pose-x) + var(--sculpture-pointer-y, 0deg))) rotateZ(calc(var(--pose-z) + var(--sculpture-pointer-x, 0deg))); transition: transform .65s ease; }
+.sculpture-stage.is-pointing .sculpture-object { transition-duration: .16s; }
+.circuit-layer { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.22, .65, .35, 1); }
+.circuit-layer--1 { transform: translateZ(calc(var(--layer-gap) * -1)); }
+.circuit-layer--2 { transform: translateZ(0); }
+.circuit-layer--3 { transform: translateZ(var(--layer-gap)); }
+.circuit-top { position: absolute; inset: 0; background: #e8e3d7; border: 1px solid #fff9e7; border-radius: 5px; transform: translateZ(6px); transform-style: preserve-3d; }
+.circuit-front, .circuit-back { position: absolute; left: 0; width: 240px; height: 12px; background: #b9b3a6; box-shadow: inset 0 -3px #3e443e; backface-visibility: hidden; }
+.circuit-front { top: 180px; transform-origin: 50% 0; transform: translateZ(6px) rotateX(-90deg); }
+.circuit-back { top: -12px; transform-origin: 50% 100%; transform: translateZ(6px) rotateX(90deg); }
+.circuit-right, .circuit-left { position: absolute; top: 0; width: 12px; height: 180px; background: #9e998d; box-shadow: inset -3px 0 #353d37; backface-visibility: hidden; }
+.circuit-right { left: 240px; transform-origin: 0 50%; transform: translateZ(6px) rotateY(90deg); }
+.circuit-left { left: -12px; transform-origin: 100% 50%; transform: translateZ(6px) rotateY(-90deg); }
+.circuit-traces { position: absolute; inset: 0; width: 100%; height: 100%; color: #a88450; opacity: .85; }
+.circuit-chip { position: absolute; left: 90px; top: 60px; display: grid; place-items: center; width: 60px; height: 60px; border: 2px solid #4c5148; border-radius: 3px; background: #262d29; box-shadow: 3px 4px 0 #bcb5a4; color: #f0ebdd; transform: translateZ(3px); font-size: 8px; font-weight: 600; letter-spacing: .08em; transition: background .4s, color .4s; }
+.circuit-chip::before, .circuit-chip::after { content: ''; position: absolute; top: 7px; width: 5px; height: 4px; background: #a3895c; box-shadow: 0 9px #a3895c, 0 18px #a3895c, 0 27px #a3895c, 0 36px #a3895c; }
+.circuit-chip::before { left: -7px; }
+.circuit-chip::after { right: -7px; }
+[data-lens-active="build"] .circuit-layer--1 .circuit-chip, [data-lens-active="break"] .circuit-layer--2 .circuit-chip, [data-lens-active="secure"] .circuit-layer--3 .circuit-chip { background: #b9935d; color: #24271f; border-color: #9c7742; }
+.circuit-fastener { position: absolute; width: 5px; height: 5px; border: 1px solid #878171; border-radius: 50%; background: #c4bdad; }
+.circuit-fastener--a { left: 12px; top: 12px; }.circuit-fastener--b { right: 12px; top: 12px; }.circuit-fastener--c { left: 12px; bottom: 12px; }.circuit-fastener--d { right: 12px; bottom: 12px; }
+.circuit-connector { position: absolute; width: 5px; height: calc(var(--layer-gap) * 2); background: #b9a983; transform-origin: 50% 0; transform: translateZ(calc(var(--layer-gap) * -1)) rotateX(90deg); transition: height .7s, transform .7s; }
+.circuit-connector--a { left: 12px; top: 14px; }.circuit-connector--b { right: 12px; top: 164px; }
+.sculpture-shadow { position: absolute; left: 50%; bottom: 28px; width: 210px; height: 30px; transform: translateX(-50%) rotate(-8deg); border-radius: 50%; background: #0008; filter: blur(20px); }
+[data-theme="light"] .sculpture-shadow { background: #77705c50; }
+.system-sculpture figcaption { text-align: center; color: var(--text); font-size: 12px; line-height: 1.7; }
+.system-sculpture figcaption span { display: block; color: var(--muted); }
+.topology-art { margin-top: 20px; max-width: 280px; }
+.topology-stage { position: relative; aspect-ratio: 280 / 260; }
+.topology-fallback, .topology-canvas { width: 100%; height: 100%; display: block; }
+.topology-canvas { display: none; }
+.topology-art.is-enhanced .topology-canvas { display: block; }
+.topology-art.is-enhanced .topology-fallback { display: none; }
+.topology-art figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; }
+.graphic-turn { appearance: none; border: 0; border-bottom: 1px solid var(--border); padding: 4px 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.graphic-turn[hidden] { display: none; }
+.project-title { position: relative; padding-right: 58px; }
+.project-mark { position: absolute; top: -8px; right: -2px; width: 56px; height: 56px; }
+.project-detail-mark { float: right; width: 144px; height: 128px; margin: 0 0 20px 28px; }
+.project-header, .contact-page .page-heading { display: flow-root; }
+.contact-mark { float: right; width: 130px; height: 116px; margin: 0 0 16px 24px; }
+@media (max-width: 900px) {
+  .lens-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; }
+  .sculpture-object { scale: .9; }
+  .lens-layout .lens-panel h3 { font-size: 23px; }
+  .project-title { padding-right: 48px; }.project-mark { width: 46px; height: 48px; }
+}
+@media (max-width: 650px) {
+  .lens-layout { grid-template-columns: 1fr; gap: 0; }
+  .lens-layout .lens-copy .lens-panel { min-height: 220px; padding-top: 24px; }
+  .sculpture-stage { height: 310px; }.sculpture-object { top: 54px; }
+  .system-sculpture figcaption { margin-top: 0; }
+  .project-detail-mark { width: 94px; height: 88px; margin-left: 16px; }
+  .contact-mark { width: 88px; height: 84px; margin-left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpture-object, .circuit-layer, .circuit-connector { transition: none; }
+}

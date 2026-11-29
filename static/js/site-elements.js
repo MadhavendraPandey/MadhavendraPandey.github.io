@@ -4,6 +4,7 @@ function initEngineeringLens() {
   const tabs = [...root.querySelectorAll('[data-lens-tab]')];
   const panels = [...root.querySelectorAll('[data-lens-panel]')];
   const select = (index, focus = false) => {
+    root.dataset.lensActive = tabs[index].dataset.lensTab;
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === index));
       tab.tabIndex = i === index ? 0 : -1;
