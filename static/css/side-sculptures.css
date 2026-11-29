@@ -1,0 +1,13 @@
+.home-side-gallery { position: relative; }
+.side-sculpture { display: none; }
+@media (min-width: 1360px) {
+  .home-side-gallery { --side-size: clamp(138px, calc((100vw - 1040px) / 2 - 32px), 260px); }
+  .side-sculpture { display: block; position: absolute; width: var(--side-size); height: calc(var(--side-size) * 1.2); pointer-events: none; user-select: none; }
+  .side-sculpture--gyro { top: 112px; right: calc(50% + 520px + 12px); }
+  .side-sculpture--prism { top: 640px; left: calc(50% + 520px + 12px); }
+  .side-sculpture--ribbon { bottom: 150px; right: calc(50% + 520px + 12px); }
+  .side-sculpture canvas, .side-sculpture-fallback { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .side-sculpture canvas { visibility: hidden; }
+  .side-sculpture.is-rendered canvas { visibility: visible; }
+  .side-sculpture.is-rendered .side-sculpture-fallback { visibility: hidden; }
+}

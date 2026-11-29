@@ -10,6 +10,9 @@ initKeycap();
 initProjectPreviews();
 initSiteElements();
 initGraphics();
+if (document.querySelector('[data-side-sculpture]')) {
+  import('./side-sculptures.js?v=1').then(module => module.initSideSculptures()).catch(() => {});
+}
 if (document.querySelector('[data-cinematic-core]')) {
   // Load the larger scene only on the homepage, and retain its CSS fallback on failure.
   import('./cinematic-core.js?v=4').then(module => module.initCinematicCore()).catch(() => {});

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block styles %}<link rel="stylesheet" href="/static/css/pages/home.css?v=39"><link rel="stylesheet" href="/static/css/cinematic.css?v=1">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/pages/home.css?v=39"><link rel="stylesheet" href="/static/css/cinematic.css?v=1"><link rel="stylesheet" href="/static/css/side-sculptures.css?v=1">{% endblock %}
 {% block content %}
 <div class="hero-scroll">
   <section class="container intro" aria-labelledby="intro-title">
@@ -20,6 +20,8 @@
     </div>
   </section>
 </div>
+<div class="home-side-gallery">
+{% include 'components/side_sculptures.html' %}
 {% include 'components/work_section.html' %}
 {% include 'components/engineering_lens.html' %}
 <section class="container home-note" aria-labelledby="home-note-title">
@@ -35,4 +37,5 @@
     </nav>
   </div>
 </section>
+</div>
 {% endblock %}

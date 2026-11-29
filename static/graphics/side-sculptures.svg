@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="gyro" viewBox="0 0 240 280">
+    <g fill="none" stroke-width="9"><ellipse cx="120" cy="135" rx="81" ry="72" transform="rotate(-28 120 135)" stroke="#768397"/><ellipse cx="120" cy="135" rx="52" ry="78" transform="rotate(24 120 135)" stroke="#b8c6d8"/><ellipse cx="120" cy="135" rx="66" ry="32" transform="rotate(-32 120 135)" stroke="#5b8def"/></g>
+    <path d="m120 102 24 34-24 35-24-35Z" fill="#d94e4f"/><path d="m120 102 24 34-24 6Z" fill="#ee9795"/><path d="m120 142 24-6-24 35Z" fill="#9e2a2b"/>
+  </symbol>
+  <symbol id="prism" viewBox="0 0 240 280">
+    <path d="m126 38 53 71-23 79-46 49-48-91 21-72Z" fill="#284f8a"/>
+    <path d="m126 38 53 71-66 32-30-67Z" fill="#a0bff5"/><path d="m113 141 66-32-23 79-46 49Z" fill="#5b8def"/><path d="m83 74 30 67-51 5Z" fill="#1b365d"/>
+    <path d="M51 117c-38 46 18 90 84 65s71-70 36-76" fill="none" stroke="#b8c6d8" stroke-width="8"/><path d="M51 117c-18 22-17 41 2 54" fill="none" stroke="#d94e4f" stroke-width="9"/>
+  </symbol>
+  <symbol id="ribbon" viewBox="0 0 240 280">
+    <path d="M58 176c-76-80 86-151 113-76s-96 124-111 45S194 68 176 157 15 144 86 82" fill="none" stroke="#6e7e95" stroke-width="18"/>
+    <path d="M58 170c-76-80 86-151 113-76s-96 124-111 45S194 62 176 151 15 138 86 76" fill="none" stroke="#c1ccdb" stroke-width="11"/>
+    <path d="M171 94c10 28-1 51-21 64" fill="none" stroke="#5b8def" stroke-width="12"/>
+  </symbol>
+</svg>
