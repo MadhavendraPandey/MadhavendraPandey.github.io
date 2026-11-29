@@ -7,7 +7,7 @@
 
   const applyTheme = () => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#F7F6F2' : '#0B111E';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#F7F6F2' : '#0C0C0C';
   };
   applyTheme();
 
