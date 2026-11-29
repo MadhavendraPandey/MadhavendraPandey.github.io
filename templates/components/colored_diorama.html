@@ -1,6 +1,6 @@
 {% macro solid(kind, x, y, width, height, depth, z=0, label='', mark='') -%}
 <div class="solid solid--{{ kind }}" style="--solid-x:{{ x }}px;--solid-y:{{ y }}px;--solid-width:{{ width }}px;--solid-height:{{ height }}px;--solid-depth:{{ depth }}px;--solid-z:{{ z }}px">
-  <div class="solid-face solid-front">{% if mark %}<svg viewBox="0 0 180 160"><use href="/static/graphics/system-marks.svg?v=2#{{ mark }}"/></svg>{% endif %}{% if label %}<span>{{ label }}</span>{% endif %}<i class="solid-detail"></i></div>
+  <div class="solid-face solid-front">{% if mark %}<svg viewBox="0 0 180 160"><use href="/static/graphics/system-marks.svg?v=3#{{ mark }}"/></svg>{% endif %}{% if label %}<span>{{ label }}</span>{% endif %}<i class="solid-detail"></i></div>
   <div class="solid-face solid-back"></div><div class="solid-face solid-left"></div><div class="solid-face solid-right"></div>
   <div class="solid-face solid-top"><svg viewBox="0 0 160 120" fill="none"><path d="M18 27h36l16 16h31m41 43h-35L85 65H29m36 39V83m46-66v26" stroke="currentColor" stroke-width="2"/></svg></div><div class="solid-face solid-bottom"></div>
   {% if kind == 'vault' %}<div class="vault-interior"><span>ON DEVICE</span><i></i></div>{% endif %}

@@ -1,7 +1,7 @@
 .colored-diorama .model-controls { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 14px; }
-.colored-diorama .model-action { color: var(--text); border-color: #8b9f99; }
+.colored-diorama .model-action { color: var(--link); border-color: currentColor; }
 .colored-diorama .model-action[hidden] { display: none; }
-.colored-diorama .model-action[aria-pressed="true"] { border-color: #69ab94; }
+.colored-diorama .model-action[aria-pressed="true"] { color: var(--heading); border-color: currentColor; }
 .diorama-world { transition-property: transform, translate; }
 .solid { transition: transform .7s cubic-bezier(.2, .7, .25, 1); }
 .solid--vault .solid-front { transform-origin: 0 50%; backface-visibility: visible; transition: transform .7s cubic-bezier(.2, .7, .25, 1); }

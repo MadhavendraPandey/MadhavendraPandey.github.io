@@ -12,7 +12,7 @@ initSiteElements();
 initGraphics();
 if (document.querySelector('[data-cinematic-core]')) {
   // Load the larger scene only on the homepage, and retain its CSS fallback on failure.
-  import('./cinematic-core.js?v=2').then(module => module.initCinematicCore()).catch(() => {});
+  import('./cinematic-core.js?v=3').then(module => module.initCinematicCore()).catch(() => {});
 }
 // Defer until the optional GSAP scripts have finished loading or failed.
 if (document.readyState === 'complete') initScroll();

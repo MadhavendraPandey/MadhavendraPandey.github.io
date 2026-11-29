@@ -13,7 +13,7 @@
     <a class="back-link mono" href="/work">← Back to work</a>
     <header class="project-header" data-pet-section="detail">
       {% set project_marks = {'presend': 'guard', 'academic-inbox': 'archive', 'security-research-workspace': 'evidence', 'cyber-opportunity-finder': 'signal'} %}
-      {% if project.slug in project_marks %}<svg class="project-detail-mark" viewBox="0 0 180 160" aria-hidden="true"><use href="/static/graphics/system-marks.svg?v=2#{{ project_marks[project.slug] }}"/></svg>{% endif %}
+      {% if project.slug in project_marks %}<svg class="project-detail-mark" viewBox="0 0 180 160" aria-hidden="true"><use href="/static/graphics/system-marks.svg?v=3#{{ project_marks[project.slug] }}"/></svg>{% endif %}
       <div class="eyebrow">
         {{ project.year }} / {{ project.status }}
       </div>

@@ -5,15 +5,17 @@
 .lens-tabs button, .project-filters button, .quiet-button {
   min-height: 38px;
   padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted);
   font: inherit;
   font-size: var(--font-small);
   cursor: pointer;
 }
-.lens-tabs button[aria-selected="true"], .project-filters button[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--bg); }
+.lens-tabs button[aria-selected="true"], .project-filters button[aria-pressed="true"] { border-color: var(--cta); background: var(--cta); color: var(--cta-ink); }
+.quiet-button { border-color: var(--cta); background: var(--cta); color: var(--cta-ink); }
+.quiet-button:hover { border-color: var(--cta-hover); background: var(--cta-hover); }
 .lens-tabs button:hover, .project-filters button:hover, .quiet-button:hover { border-color: var(--text); }
 .lens-panel { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; padding-top: 28px; }
 .lens-panel + .lens-panel { margin-top: 28px; border-top: 1px solid var(--border); }
@@ -39,8 +41,8 @@
   width: 100%;
   min-height: 44px;
   padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font: inherit;

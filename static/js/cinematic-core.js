@@ -111,9 +111,9 @@ function createGeometry() {
   const vertices = [];
   const materials = {
     graphite: [[.14, .17, .21], .65, 3], silver: [[.75, .79, .83], .86, 3],
-    cobalt: [[.13, .38, 1.], .25, 1], gold: [[.99, .73, .22], .78, 0],
-    silicon: [[.32, .15, .69], .66, 2], ink: [[.045, .065, .085], .05, 0],
-    mint: [[.12, .95, .66], .45, 0], ceramic: [[.86, .85, .79], .18, 0],
+    cobalt: [[.357, .553, .937], .25, 1], gold: [[.99, .73, .22], .78, 0],
+    silicon: [[.106, .212, .365], .66, 2], ink: [[.045, .065, .085], .05, 0],
+    mint: [[.851, .306, .31], .45, 0], ceramic: [[.86, .85, .79], .18, 0],
     floor: [[0, 0, 0], 0, -1]
   };
   function add(position, normal, material, layer) {

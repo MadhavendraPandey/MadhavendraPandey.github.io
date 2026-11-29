@@ -14,7 +14,7 @@
 .intro-copy { position: relative; z-index: 2; height: 285px; margin-top: 164px; }
 .intro-greeting, .intro-identity { position: absolute; top: 0; left: 0; width: 100%; }
 .intro-greeting {
-  color: var(--text);
+  color: var(--heading);
   font-size: clamp(56px, 5.1vw, 72px);
   font-weight: 500;
   line-height: 1.04;
@@ -33,15 +33,15 @@
   letter-spacing: 0;
 }
 .intro-signed-name { display: inline-block; position: relative; padding-bottom: 8px; }
-.intro-signature { position: absolute; left: 3px; bottom: -5px; width: 100%; height: 15px; fill: none; stroke: var(--accent-mint); stroke-width: 3; stroke-linecap: round; }
-.intro-surname { color: var(--accent-mint); }
+.intro-signature { position: absolute; left: 3px; bottom: -5px; width: 100%; height: 15px; fill: none; stroke: var(--cta); stroke-width: 3; stroke-linecap: round; }
+.intro-surname { color: var(--heading); }
 .intro-object { position: relative; }
 .hero-mode-rail { position: absolute; top: 590px; left: 50%; transform: translateX(-50%); display: flex; width: min(290px, 100%); justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .hero-mode-rail[hidden] { display: none; }
 .hero-mode-rail::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: var(--accent-mint); transform: scaleX(var(--hero-progress, 0)); transform-origin: 0 50%; pointer-events: none; }
 .hero-mode-rail button { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--font-small); cursor: pointer; }
-.hero-mode-rail button::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: #3478ff; }
-.hero-mode-rail button:nth-child(2)::before { background: #ff704b; }.hero-mode-rail button:nth-child(3)::before { background: #24d5a4; }
+.hero-mode-rail button::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--heading); }
+.hero-mode-rail button:nth-child(2)::before { background: var(--cta); }.hero-mode-rail button:nth-child(3)::before { background: var(--muted); }
 .hero-mode-rail button[aria-pressed="true"] { color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {
   .intro-signature path { stroke-dasharray: 700; animation: sign-intro .9s .2s ease-out both; }

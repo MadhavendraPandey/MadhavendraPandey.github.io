@@ -2,7 +2,7 @@
 <a class="project-card" data-pet-context="project" data-pet-id="{{ project.slug }}" href="/projects/{{ project.slug }}" aria-labelledby="title-{{ project.slug }}" data-pet-project="{{ project.pet.model_dump()|tojson|forceescape }}">
   <div class="project-title">
     {% set project_marks = {'presend': 'guard', 'academic-inbox': 'archive', 'security-research-workspace': 'evidence', 'cyber-opportunity-finder': 'signal'} %}
-    {% if project.slug in project_marks %}<svg class="project-mark" viewBox="0 0 180 160" aria-hidden="true"><use href="/static/graphics/system-marks.svg?v=2#{{ project_marks[project.slug] }}"/></svg>{% endif %}
+    {% if project.slug in project_marks %}<svg class="project-mark" viewBox="0 0 180 160" aria-hidden="true"><use href="/static/graphics/system-marks.svg?v=3#{{ project_marks[project.slug] }}"/></svg>{% endif %}
     {% set heading_tag = 'h2' if work_page|default(false) else 'h3' %}
     <{{ heading_tag }} id="title-{{ project.slug }}">{{ project.title }}</{{ heading_tag }}>
     <span class="project-status">{{ project.year }} · {{ project.status }}</span>

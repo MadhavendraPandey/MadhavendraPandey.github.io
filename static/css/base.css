@@ -1,10 +1,28 @@
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/Manrope-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
-  --bg: #0c0c0c;
-  --surface: #111111;
-  --text: #ededeb;
-  --muted: #a3a3a0;
-  --border: #2a2a29;
-  --surface-hover: #171717;
+  --bg: #0B111E;
+  --surface: #152033;
+  --heading: #5B8DEF;
+  --text: #F1F5F9;
+  --muted: #94A3B8;
+  --cta: #D94E4F;
+  --cta-ink: #0B111E;
+  --cta-hover: #E76869;
+  --link: #F0797A;
+  --border: #2A3A51;
+  --control-border: #64748B;
+  --surface-hover: #1C2A40;
+  --accent-blue: var(--heading);
+  --accent-mint: var(--heading);
+  --accent-coral: var(--link);
+  --accent-violet: var(--heading);
   --container: 1040px;
   --radius: 2px;
   --font-small: 13px;
@@ -12,17 +30,23 @@
   --font-heading: 21px;
   --font-title: clamp(32px, 4vw, 48px);
   color-scheme: dark;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Manrope', 'Segoe UI', Arial, sans-serif;
   font-synthesis: none;
 }
 
 :root[data-theme="light"] {
-  --bg: #dcd9d0;
-  --surface: #eeede8;
-  --text: #20201e;
-  --muted: #63635e;
-  --border: #bfbbb1;
-  --surface-hover: #e7e6df;
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --heading: #1B365D;
+  --text: #0F172A;
+  --muted: #475569;
+  --cta: #9E2A2B;
+  --cta-ink: #FFFFFF;
+  --cta-hover: #862223;
+  --link: #9E2A2B;
+  --border: #CFD4DD;
+  --control-border: #7A8696;
+  --surface-hover: #EEF1F5;
   color-scheme: light;
 }
 
@@ -49,7 +73,7 @@ a {
 }
 
 a:focus-visible, button:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--heading);
   outline-offset: 6px;
 }
 
@@ -58,16 +82,17 @@ a:hover {
 }
 
 ::selection {
-  background: #ddd;
-  color: #111;
+  background: var(--heading);
+  color: var(--bg);
 }
 
 h1, h2, h3, h4, p, figure {
   margin: 0;
 }
 
-h1, h2, h3 {
-  font-weight: 500;
+h1, h2, h3, h4 {
+  color: var(--heading);
+  font-weight: 600;
   letter-spacing: -.025em;
 }
 
@@ -82,7 +107,7 @@ h2, h3 {
 }
 
 p {
-  color: var(--muted);
+  color: var(--text);
   line-height: 1.7;
 }
 

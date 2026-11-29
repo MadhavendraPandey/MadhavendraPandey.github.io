@@ -4,7 +4,7 @@
   gap: 12px;
   font-size: var(--font-small);
   padding-bottom: 6px;
-  border-bottom: 1px solid #666;
+  border-bottom: 1px solid currentColor;
 }
 
 .light-panel {
@@ -23,7 +23,7 @@
   background-color: var(--surface-hover);
 }
 
-.light-panel.contact-link { border-radius: 10px; }
+.light-panel.contact-link { border-radius: var(--radius); }
 
 .custom-cursor { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -153,7 +153,7 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   margin-top: 28px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .sample-message { padding: 28px; background: var(--surface); }
@@ -161,7 +161,7 @@
 .sample-message mark { background: transparent; color: inherit; }
 [data-presend-preview][data-state="1"] mark { background: var(--text); color: var(--bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .sample-caption { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; }
-.sample-review { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border-left: 1px solid var(--border); }
+.sample-review { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border-left: 1px solid var(--border); background: var(--surface); }
 .sample-review h3, .sample-review h4 { margin-block: 16px 8px; font-size: 19px; font-weight: 500; letter-spacing: -.025em; line-height: 1.35; }
 .sample-explanation { font-size: var(--font-small); max-width: 320px; }
 .sample-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; padding-top: 24px; margin-top: auto; }
@@ -169,15 +169,15 @@
 .sample-action {
   min-height: 40px;
   padding: 10px 16px;
-  border: 1px solid var(--text);
-  border-radius: 5px;
-  background: var(--text);
-  color: var(--bg);
+  border: 1px solid var(--cta);
+  border-radius: var(--radius);
+  background: var(--cta);
+  color: var(--cta-ink);
   font: inherit;
   font-size: var(--font-small);
   cursor: pointer;
 }
-.sample-action:hover { opacity: .82; }
+.sample-action:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
 .sample-step { font-size: 12px; color: var(--muted); }
 .site-footer a:hover { color: var(--text); }
 

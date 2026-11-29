@@ -20,6 +20,7 @@
 }
 
 .wordmark {
+  color: var(--heading);
   font-size: var(--font-body);
   font-weight: 600;
 }
@@ -37,8 +38,8 @@
   display: grid;
   place-items: center;
   padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
   color: var(--text);
   background: transparent;
   cursor: pointer;
@@ -57,10 +58,11 @@
 }
 
 .nav-links a[aria-current] {
-  color: var(--text);
+  color: var(--heading);
   text-decoration: underline;
   text-underline-offset: 8px;
 }
+.nav-links a:hover { color: var(--heading); }
 
 .section-heading {
   display: flex;
@@ -147,10 +149,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 
 .contact-link strong {
+  color: var(--heading);
   display: block;
   font-size: 18px;
   font-weight: 500;
