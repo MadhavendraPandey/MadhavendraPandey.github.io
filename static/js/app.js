@@ -3,7 +3,7 @@ import {initScroll} from './scroll.js';
 import {initKeycap} from './keycap.js?v=19';
 import {initProjectPreviews} from './project-preview.js?v=1';
 import {initSiteElements} from './site-elements.js?v=2';
-import {initGraphics} from './graphics.js?v=1';
+import {initGraphics} from './graphics.js?v=2';
 
 initLightPanels();
 initKeycap();

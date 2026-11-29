@@ -57,7 +57,7 @@ function initTopology(root) {
     if (theme !== currentTheme) {
       theme = currentTheme;
       const style = getComputedStyle(document.documentElement);
-      palette = {ink: style.getPropertyValue('--text').trim(), copper: theme === 'light' ? '#8e683a' : '#c6a16d'};
+      palette = {ink: style.getPropertyValue('--text').trim(), copper: theme === 'light' ? '#7356ac' : '#b29be8', mint: theme === 'light' ? '#2f8876' : '#7bd3bb'};
     }
     const bounds = canvas.getBoundingClientRect();
     const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -80,7 +80,7 @@ function initTopology(root) {
       for (const [a, b] of edges) line(inner[a], inner[b], palette.copper, .85, 1.2);
       [...outer, ...inner].sort((a, b) => b[2] - a[2]).forEach((p, i) => {
         context.globalAlpha = .55 + (2 - p[2]) * .1;
-        context.fillStyle = i % 3 === 0 ? palette.copper : palette.ink;
+        context.fillStyle = i % 3 === 0 ? palette.mint : palette.copper;
         context.beginPath(); context.arc(p[0], p[1], 2.4 + (2 - p[2]) * .25, 0, Math.PI * 2); context.fill();
       });
       context.globalAlpha = 1;
@@ -118,4 +118,11 @@ function initTopology(root) {
 export function initGraphics() {
   initSculptures();
   document.querySelectorAll('[data-topology-art]').forEach(initTopology);
+  document.querySelectorAll('[data-colored-diorama]').forEach(root => {
+    const turn = root.querySelector('[data-diorama-turn]');
+    turn.hidden = false;
+    turn.addEventListener('click', () => {
+      root.dataset.turn = String((Number(root.dataset.turn) + 1) % 3);
+    });
+  });
 }

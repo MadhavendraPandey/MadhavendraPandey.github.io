@@ -17,7 +17,7 @@
   <section class="editorial-row">
     <div><h2>Areas of interest</h2>
       <figure class="topology-art" data-topology-art>
-        <div class="topology-stage"><svg class="topology-fallback" viewBox="0 0 280 260" aria-hidden="true"><use href="/static/graphics/system-marks.svg#topology"/></svg><canvas class="topology-canvas" aria-hidden="true"></canvas></div>
+        <div class="topology-stage"><svg class="topology-fallback" viewBox="0 0 280 260" aria-hidden="true"><use href="/static/graphics/system-marks.svg?v=2#topology"/></svg><canvas class="topology-canvas" aria-hidden="true"></canvas></div>
         <figcaption>Connected systems.<button class="graphic-turn" type="button" data-topology-turn aria-label="Turn the topology illustration" hidden>Turn view</button></figcaption>
       </figure>
     </div>
@@ -28,7 +28,9 @@
     </div>
   </section>
   <section class="editorial-row" aria-labelledby="tools-title">
-    <h2 id="tools-title">Tools in the work</h2>
+    <div><h2 id="tools-title">Tools in the work</h2>
+      {% set diorama_kind = 'core' %}{% set diorama_caption = 'Compute core' %}{% include 'components/colored_diorama.html' %}
+    </div>
     <div class="tool-groups">
       <div><h3>Application foundations</h3><ul class="tool-list"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Jinja</li></ul><p>Local archives, structured data, and interfaces for retrieval.</p></div>
       <div><h3>AI & retrieval</h3><ul class="tool-list"><li>Ollama</li><li>Local inference</li><li>Full-text search</li></ul><p>Search first, preserve the source, then add interpretation where it helps.</p></div>

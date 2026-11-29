@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <symbol id="archive" viewBox="0 0 180 160">
-    <path d="m24 108 67-31 66 31-66 33Z" fill="#282b2d"/>
-    <path d="m24 108 67 33v10l-67-33Zm67 33 66-33v10l-66 33Z" fill="#555957"/>
-    <path d="m35 71 56-27 55 27v39l-55 27-56-27Z" fill="#c3beb3" stroke="#817b70"/>
-    <path d="m35 71 56 28 55-28v39l-55 27-56-27Z" fill="#a8a397"/>
+    <path d="m24 108 67-31 66 31-66 33Z" fill="#a74a42"/>
+    <path d="m24 108 67 33v10l-67-33Zm67 33 66-33v10l-66 33Z" fill="#ce6651"/>
+    <path d="m35 71 56-27 55 27v39l-55 27-56-27Z" fill="#ffbb9a" stroke="#cd775e"/>
+    <path d="m35 71 56 28 55-28v39l-55 27-56-27Z" fill="#ec9476"/>
     <path d="m44 56 47-23 46 23v37l-46 23-47-23Z" fill="#eeebe2" stroke="#9a9489"/>
     <path d="m44 56 47 24 46-24" fill="none" stroke="#b6b0a4"/>
     <path d="m50 35 41-20 40 20v40L91 95 50 75Z" fill="#f4f0e7" stroke="#a8a092"/>
@@ -12,9 +12,9 @@
     <path d="m65 108 26 13 24-12" fill="none" stroke="#b88f5c" stroke-width="3"/>
   </symbol>
   <symbol id="evidence" viewBox="0 0 180 160">
-    <path d="m22 99 67-35 70 35-68 36Z" fill="#302f2c"/>
-    <path d="m22 99 69 36v10l-69-36Zm69 36 68-36v10l-68 36Z" fill="#626058"/>
-    <path d="m35 58 54-28 54 28v45l-54 28-54-28Z" fill="#e7e2d7" stroke="#999083"/>
+    <path d="m22 99 67-35 70 35-68 36Z" fill="#60448b"/>
+    <path d="m22 99 69 36v10l-69-36Zm69 36 68-36v10l-68 36Z" fill="#8e70bd"/>
+    <path d="m35 58 54-28 54 28v45l-54 28-54-28Z" fill="#c9b5ec" stroke="#8d70b4"/>
     <path d="m35 58 54 28 54-28M89 86v45" fill="none" stroke="#b0a797"/>
     <path d="m47 57 30-15m-19 25 30-15m-19 25 30-15" stroke="#9c947f" stroke-width="2"/>
     <ellipse cx="113" cy="56" rx="31" ry="23" transform="rotate(-25 113 56)" fill="#353b3d" stroke="#b88f5c" stroke-width="6"/>
@@ -23,26 +23,26 @@
     <path d="m104 54 8 6 14-13" fill="none" stroke="#9a7141" stroke-width="3"/>
   </symbol>
   <symbol id="signal" viewBox="0 0 180 160">
-    <path d="m17 101 71-36 74 36-73 38Z" fill="#333733"/>
-    <path d="m17 101 72 38v9l-72-38Zm72 38 73-38v9l-73 38Z" fill="#575e57"/>
+    <path d="m17 101 71-36 74 36-73 38Z" fill="#2c4c83"/>
+    <path d="m17 101 72 38v9l-72-38Zm72 38 73-38v9l-73 38Z" fill="#5280c1"/>
     <path d="m40 100 26-14 24 13 24-13 26 14M66 86V61m48 25V48M90 99v23" fill="none" stroke="#be965f" stroke-width="2"/>
-    <path d="m49 54 17-9 17 9-17 9Z" fill="#f0ecdf"/>
-    <path d="m49 54 17 9v23l-17-9Zm17 9 17-9v23l-17 9Z" fill="#b4ad9d"/>
-    <path d="m96 35 18-9 18 9-18 10Z" fill="#d0ac76"/>
-    <path d="m96 35 18 10v41l-18-10Zm18 10 18-10v41l-18 10Z" fill="#9f7945"/>
+    <path d="m49 54 17-9 17 9-17 9Z" fill="#a8c5fc"/>
+    <path d="m49 54 17 9v23l-17-9Zm17 9 17-9v23l-17 9Z" fill="#6c97df"/>
+    <path d="m96 35 18-9 18 9-18 10Z" fill="#c8b4ef"/>
+    <path d="m96 35 18 10v41l-18-10Zm18 10 18-10v41l-18 10Z" fill="#9170c4"/>
     <path d="m73 108 17-9 17 9-17 9Z" fill="#efebdf"/>
     <path d="m73 108 17 9v14l-17-9Zm17 9 17-9v14l-17 9Z" fill="#b3ac9d"/>
   </symbol>
   <symbol id="guard" viewBox="0 0 180 160">
     <path d="m42 34 52-17 48 22-5 56c-8 23-26 39-49 52-25-16-42-35-47-59Z" fill="#b5ae9e" stroke="#7e776b"/>
-    <path d="m37 28 52-17 48 22-5 56c-8 23-26 39-49 52-25-16-42-35-47-59Z" fill="#f0ecdf" stroke="#a79c8a"/>
-    <path d="m49 37 39-13 36 16-4 45c-6 17-19 30-36 42-19-14-32-28-36-48Z" fill="#e0d9ca" stroke="#c4bba9"/>
+    <path d="m37 28 52-17 48 22-5 56c-8 23-26 39-49 52-25-16-42-35-47-59Z" fill="#8bd9bf" stroke="#4c9f87"/>
+    <path d="m49 37 39-13 36 16-4 45c-6 17-19 30-36 42-19-14-32-28-36-48Z" fill="#b4ead5" stroke="#80c5ad"/>
     <path d="m65 76 15 15 30-36" fill="none" stroke="#a17b49" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="message" viewBox="0 0 180 160">
     <path d="m24 76 63-38 72 36v42l-65 36-70-36Z" fill="#a9a291"/>
-    <path d="m28 59 58-36 68 35v55l-60 34-66-34Z" fill="#ebe6da" stroke="#a99f8d"/>
-    <path d="m28 59 66 34 60-35-59 71Z" fill="#f5f0e4" stroke="#b8ad9b"/>
+    <path d="m28 59 58-36 68 35v55l-60 34-66-34Z" fill="#f49e81" stroke="#cb7b65"/>
+    <path d="m28 59 66 34 60-35-59 71Z" fill="#ffcfaf" stroke="#db9b7d"/>
     <path d="m28 114 46-22m80 22-36-22" fill="none" stroke="#b1a691"/>
     <path d="m49 48 38-22 42 21" fill="none" stroke="#d6cbb8" stroke-width="3"/>
     <ellipse cx="96" cy="97" rx="13" ry="11" fill="#b7925b"/>

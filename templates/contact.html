@@ -3,7 +3,7 @@
 {% block content %}
 <section class="container editorial-page contact-page">
   <header class="page-heading" data-pet-section="contact">
-    <svg class="contact-mark" viewBox="0 0 180 160" aria-hidden="true"><use href="/static/graphics/system-marks.svg#message"/></svg>
+    <svg class="contact-mark" viewBox="0 0 180 160" aria-hidden="true"><use href="/static/graphics/system-marks.svg?v=2#message"/></svg>
     <p class="eyebrow">Contact</p>
     <h1>Let’s compare notes.</h1>
     <p class="page-lead">Have a question about a project, or an interesting problem in security or AI? Find me here.</p>
@@ -13,7 +13,9 @@
     <a class="contact-link light-panel" href="https://www.linkedin.com/in/madhav-pandey-/" data-pet-context="linkedin"><span><strong>LinkedIn</strong><span>Start a conversation</span></span><span aria-hidden="true">↗</span></a>
   </div>
   <section class="editorial-row contact-section" aria-labelledby="contact-draft-title">
-    <div><h2 id="contact-draft-title">Start with a useful question.</h2><p class="small-note">Draft a message, copy it, and send it through GitHub or LinkedIn.</p></div>
+    <div><h2 id="contact-draft-title">Start with a useful question.</h2><p class="small-note">Draft a message, copy it, and send it through GitHub or LinkedIn.</p>
+      {% set diorama_kind = 'message' %}{% set diorama_caption = 'A note to connect' %}{% include 'components/colored_diorama.html' %}
+    </div>
     <div>
       <form class="contact-draft" data-contact-draft hidden>
         <label for="contact-topic">What would you like to discuss?</label>
