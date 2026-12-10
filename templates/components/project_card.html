@@ -1,4 +1,7 @@
-<article class="project-entry" data-project-status="{{ project.status }}" data-project-search="{{ project.title }} {{ project.tagline }} {{ project.stack|join(' ') }} {{ project.summary }}">
+<article class="project-entry{% if project.slug == 'sovereign' %} project-entry--sovereign{% endif %}"{% if project.slug == 'sovereign' %} data-pet-project="{{ project.pet.model_dump()|tojson|forceescape }}"{% endif %} data-project-status="{{ project.status }}" data-project-search="{{ project.title }} {{ project.tagline }} {{ project.stack|join(' ') }} {{ project.summary }}">
+{% if project.slug == 'sovereign' %}
+  {% include 'components/sovereign_feature.html' %}
+{% else %}
 <a class="project-card" data-pet-context="project" data-pet-id="{{ project.slug }}" href="/projects/{{ project.slug }}" aria-labelledby="title-{{ project.slug }}" data-pet-project="{{ project.pet.model_dump()|tojson|forceescape }}">
   <div class="project-title">
     {% set project_marks = {'presend': 'guard', 'academic-inbox': 'archive', 'security-research-workspace': 'evidence', 'cyber-opportunity-finder': 'signal'} %}
@@ -28,5 +31,6 @@
     </div>
   </details>
   {% endif %}
+{% endif %}
 {% endif %}
 </article>

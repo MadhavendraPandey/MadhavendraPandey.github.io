@@ -91,6 +91,8 @@ tagline: One sentence describing the useful thing.
 summary: A short, honest overview of what exists and what is planned.
 stack: [Python, FastAPI]
 github: "" # Optional HTTPS repository link
+website: "" # Optional product website
+demo: "" # Optional public demo
 hero_image: "" # Optional /static/projects/my-project/hero.webp
 hero_alt: "" # Required when hero_image is present
 sections:

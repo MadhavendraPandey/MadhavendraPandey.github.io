@@ -1,4 +1,9 @@
 {% extends 'base.html' %}
+{% set share_path = '/' %}
+{% set share_project = projects|selectattr('slug', 'equalto', 'sovereign')|first %}
+{% set share_image = share_project.hero_image if share_project else '' %}
+{% set share_alt = share_project.hero_alt if share_project else '' %}
+{% block description %}Projects by Madhavendra Pandey across local AI, security and software systems, featuring the open-source SOVEREIGN maintenance workspace.{% endblock %}
 {% block styles %}<link rel="stylesheet" href="/static/css/pages/home.css?v=39"><link rel="stylesheet" href="/static/css/cinematic.css?v=1">{% endblock %}
 {% block content %}
 <div class="hero-scroll">

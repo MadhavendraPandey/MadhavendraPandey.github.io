@@ -1,4 +1,7 @@
 {% extends 'base.html' %}
+{% set share_path = '/projects/' ~ project.slug ~ '/' %}
+{% set share_image = project.hero_image %}
+{% set share_alt = project.hero_alt %}
 {% block title %}
   {{ project.title }} — Madhavendra Pandey
 {% endblock %}
@@ -6,7 +9,7 @@
   {{ project.summary }}
 {% endblock %}
 {% block styles %}
-  <link rel="stylesheet" href="/static/css/pages/project.css?v=5">
+  <link rel="stylesheet" href="/static/css/pages/project.css?v=6">
 {% endblock %}
 {% block content %}
   <article class="container project-page" data-pet-project="{{ project.pet.model_dump()|tojson|forceescape }}">
@@ -17,6 +20,7 @@
       <div class="eyebrow">
         {{ project.year }} / {{ project.status }}
       </div>
+      {% if project.slug == 'sovereign' %}<img class="sovereign-brand" src="/static/projects/sovereign/mark.svg" width="48" height="48" alt="">{% endif %}
       <h1>
         {{ project.title }}
       </h1>
@@ -31,8 +35,14 @@
             </li>
           {% endfor %}
         </ul>
-        {% if project.privacy or project.edge_addons or project.firefox_addons %}
-          <nav class="project-links" aria-label="Project links">
+        {% if project.privacy or project.edge_addons or project.firefox_addons or project.website or project.demo %}
+          <nav class="project-links{% if project.slug == 'sovereign' %} sovereign-links{% endif %}" aria-label="Project links">
+            {% include 'components/project_product_links.html' %}
+            {% if project.slug == 'sovereign' %}
+              <a class="text-link" href="{{ project.website }}docs.html">Documentation</a>
+              <a class="text-link" href="{{ project.github }}" data-pet-context="github" data-pet-roast="{{ project.pet.github }}">GitHub</a>
+              <a class="text-link" href="{{ project.github }}/releases/tag/v0.1.0">Release v0.1.0</a>
+            {% endif %}
             {% if project.privacy %}<a class="text-link" href="{{ project.privacy }}">Privacy</a>{% endif %}
             {% if project.edge_addons %}<a class="text-link" href="{{ project.edge_addons }}">Microsoft Edge Add-ons</a>{% endif %}
             {% if project.firefox_addons %}<a class="text-link" href="{{ project.firefox_addons }}">Firefox Add-ons</a>{% endif %}
@@ -43,9 +53,12 @@
         {{ project.summary }}
       </p>
     </header>
+    {% set onpage %}
     {% if project.sections %}
     <nav class="project-onpage" aria-label="In this project"><span class="eyebrow">In this project</span><ul>{% for section in project.sections %}{% if section.title %}<li><a href="#section-{{ loop.index }}">{{ section.eyebrow or section.title }}</a></li>{% endif %}{% endfor %}</ul></nav>
     {% endif %}
+    {% endset %}
+    {% if project.slug != 'sovereign' %}{{ onpage }}{% endif %}
     {% set diorama_kinds = {'presend': 'vault', 'academic-inbox': 'archive', 'security-research-workspace': 'terminal', 'cyber-opportunity-finder': 'signal'} %}
     {% if project.slug in diorama_kinds %}
       {% set diorama_kind = diorama_kinds[project.slug] %}{% set diorama_caption = {'vault': 'Privacy vault', 'archive': 'Local archive', 'terminal': 'Evidence terminal', 'signal': 'Signal study'}[diorama_kind] %}
@@ -58,15 +71,24 @@
     {% if project.hero_image %}
       <figure>
         <img class="hero-image" src="{{ project.hero_image }}" alt="{{ project.hero_alt }}" width="1440" height="900">
+        {% if project.slug == 'sovereign' %}<figcaption>Installed application · Synthetic maintenance data</figcaption>{% endif %}
       </figure>
     {% endif %}
+    {% if project.slug == 'sovereign' %}{{ onpage }}{% endif %}
     {% for section in project.sections %}
       {% set section_id = 'section-' ~ loop.index %}
       {% include 'components/project_section.html' %}
     {% endfor %}
+    {% if project.slug == 'sovereign' %}
+    <nav class="project-evidence sovereign-links" aria-label="SOVEREIGN engineering evidence">
+      <a class="text-link" href="{{ project.github }}/blob/v0.1.0/ACCEPTANCE.md">Acceptance record</a>
+      <a class="text-link" href="{{ project.github }}/blob/v0.1.0/docs/benchmarks/capacity-validation.md">Capacity benchmark</a>
+      <a class="text-link" href="{{ project.github }}/blob/v0.1.0/docs/portfolio/technical-overview.md">Technical provenance</a>
+    </nav>
+    {% endif %}
     <nav class="project-end" aria-label="Project navigation">
       <a class="project-end-link" href="/work/"><span aria-hidden="true">←</span> Back</a>
-      {% if project.github %}
+      {% if project.github and project.slug != 'sovereign' %}
         <a class="project-end-link project-end-link--github" href="{{ project.github }}" data-pet-context="github">{{ project.github }}</a>
       {% endif %}
     </nav>

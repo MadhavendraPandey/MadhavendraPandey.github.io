@@ -7,10 +7,23 @@
     <script src="/static/js/theme.js?v=4"></script>
     <title>{% block title %}Madhavendra Pandey — AI Security & Software Systems{% endblock %}</title>
     <meta name="description" content="{% block description %}Selected projects by Madhavendra Pandey. Building and understanding systems across AI security, backend engineering, and local AI.{% endblock %}">
+    {% if share_path %}
+      {% set portfolio_origin = 'https://madhavendrapandey.github.io' %}
+      <link rel="canonical" href="{{ portfolio_origin }}{{ share_path }}">
+      <meta property="og:type" content="website">
+      <meta property="og:title" content="{{ self.title()|trim }}">
+      <meta property="og:description" content="{{ self.description()|trim }}">
+      <meta property="og:url" content="{{ portfolio_origin }}{{ share_path }}">
+      <meta name="twitter:card" content="{{ 'summary_large_image' if share_image else 'summary' }}">
+      {% if share_image %}
+        <meta property="og:image" content="{{ (portfolio_origin if share_image.startswith('/') else '') ~ share_image }}">
+        <meta property="og:image:alt" content="{{ share_alt }}">
+      {% endif %}
+    {% endif %}
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/static/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
     {% for sheet in ['base', 'layout', 'components', 'elements', 'graphics', 'color-objects', 'interactions', 'animations'] %}
-      <link rel="stylesheet" href="/static/css/{{ sheet }}.css?v=45">
+      <link rel="stylesheet" href="/static/css/{{ sheet }}.css?v=46">
     {% endfor %}
     {% block styles %}
     {% endblock %}

@@ -1,4 +1,9 @@
 {% extends 'base.html' %}
+{% set share_path = '/work/' %}
+{% set share_project = projects|selectattr('slug', 'equalto', 'sovereign')|first %}
+{% set share_image = share_project.hero_image if share_project else '' %}
+{% set share_alt = share_project.hero_alt if share_project else '' %}
+{% block description %}Explore Madhavendra Pandey’s software and security projects, including SOVEREIGN, a self-hosted AI workspace for traceable maintenance decisions.{% endblock %}
 {% block title %}Selected work — Madhavendra Pandey{% endblock %}
 {% block content %}
 {% set work_page = true %}

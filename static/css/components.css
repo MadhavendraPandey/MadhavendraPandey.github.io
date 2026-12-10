@@ -221,3 +221,86 @@
   .work-all { justify-content: flex-start; }
 
 }
+
+/* SOVEREIGN uses its original bronze mark within the portfolio palette. */
+.project-entry--sovereign {
+  padding: clamp(16px, 3vw, 34px);
+  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid #b39073;
+}
+
+.sovereign-feature.project-card {
+  grid-template-columns: minmax(260px, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.sovereign-brand {
+  display: block;
+  width: 48px;
+  height: 48px;
+  padding: 6px;
+  background: #201b17;
+  border: 1px solid #554235;
+  border-radius: var(--radius);
+}
+
+.sovereign-feature-copy :is(h2, h3) {
+  margin-top: 14px;
+  font-size: clamp(27px, 3.5vw, 44px);
+  letter-spacing: -.045em;
+  line-height: 1.06;
+}
+
+.sovereign-feature:hover .sovereign-feature-copy :is(h2, h3) {
+  color: var(--heading);
+  text-decoration: none;
+}
+
+.sovereign-tagline { margin-top: 20px; max-width: 32ch; }
+
+.sovereign-case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 8px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.sovereign-case-link:hover { background: var(--surface-hover); }
+
+.sovereign-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 6px;
+  margin-top: 12px;
+}
+
+.sovereign-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.sovereign-feature-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.sovereign-feature-media figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: var(--font-small);
+}
+
+@media (max-width: 740px) {
+  .sovereign-feature.project-card { grid-template-columns: minmax(0, 1fr); }
+}

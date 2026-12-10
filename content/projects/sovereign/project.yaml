@@ -1,0 +1,82 @@
+title: SOVEREIGN
+slug: sovereign
+year: 2026
+status: Released · Open source
+featured: true
+order: -1
+tagline: Local AI for maintenance decisions with traceable evidence and human approval.
+summary: SOVEREIGN brings equipment records, service documents and maintenance requests into one self-hosted workspace. Teams can inspect the evidence behind an AI-assisted draft and follow a separately approved request through to a local work order.
+stack: [Python, Flask, SQLite, Ollama, MCP]
+website: https://madhavendrapandey.github.io/SOVEREIGN/
+demo: https://madhavendrapandey.github.io/SOVEREIGN/demo.html
+github: https://github.com/MadhavendraPandey/SOVEREIGN
+hero_image: /static/projects/sovereign/operations.png
+hero_alt: SOVEREIGN operations dashboard showing equipment status, pending approvals and recent evidence for a fictional facility.
+pet:
+  intro: "maintenance requests. suspiciously organised."
+  hover: "the work order still needs a human signature."
+  github: "the approval has receipts. so does the repo."
+  detail: "follow one request from the source to the audit log."
+sections:
+  - type: text
+    eyebrow: Problem
+    title: Keep evidence attached to a maintenance decision
+    content: Equipment registers, service records, stock and approval queues often live in separate tools. A maintenance request needs a way to carry the right asset, current source revision and reviewer decision through the handoff while respecting who can see each record.
+  - type: text
+    eyebrow: Demonstration
+    title: Follow a request from source to work order
+    content: |
+      In the public browser demo, choose a fictional facility, open an equipment record, inspect the cited evidence, then submit and review a simulated maintenance request. The demo uses synthetic data, a scripted answer and browser-only workflow state.
+
+      The installed Windows application runs Flask and SQLite on loopback. It can call a configured local Ollama service for live inference and can persist an approved work order and its audit event. The dashboard above is a capture of that application.
+  - type: architecture
+    eyebrow: Architecture
+    title: One local request path
+    steps:
+      - A Jinja and JavaScript workspace calls the Flask application, served by Waitress on Windows.
+      - Server-owned identity and scoped repositories resolve which SQLite objects, relationships and document versions the caller can read.
+      - A typed agent can retrieve evidence and ask loopback Ollama for a cited answer or maintenance draft.
+      - A separate authorised reviewer approves the current proposal. The application records the decision, work order and audit event in one transaction.
+  - type: text
+    eyebrow: Local AI
+    title: Retrieve permitted evidence before generating
+    content: SQLite FTS5 and optional local embeddings rank current, authorised document chunks. The Ollama adapter constrains destination and deadlines, checks the configured model manifest and validates response structure. Users can inspect source quotations. Citation and quotation checks are distinct from measuring whether the answer is correct.
+  - type: image
+    eyebrow: Ontology
+    title: Connect equipment, facilities and source revisions
+    content: Domain-qualified objects and typed relationships connect assets, facilities, service evidence, stock and work orders. Bounded SQL traversal lets a user move from an asset to related records within the same authorisation rules as search.
+    image:
+      src: /static/projects/sovereign/knowledge-graph.png
+      alt: Native knowledge graph with typed relationships between synthetic maintenance records.
+      caption: Reviewed native application capture using synthetic fixture data.
+  - type: text
+    eyebrow: Agents and MCP
+    title: Give agents a fixed set of tools
+    content: Five versioned agent definitions run typed tools for scoped evidence and maintenance tasks. Effective tool authority is the intersection of the agent allowlist and the caller's policy. The Model Context Protocol (MCP) integration exposes a restricted, read-only surface under server-owned identity.
+  - type: text
+    eyebrow: Authorization
+    title: Keep approval with a separate reviewer
+    content: Role, domain, compartment, document access and ownership constrain reads and actions. The requester cannot approve their own work. The server rechecks the exact proposal digest and current revisions during review, and an approved request creates only a local administrative work order.
+  - type: text
+    eyebrow: Engineering
+    title: Protect scope and provenance across handoffs
+    content: The hard part was keeping search, graph traversal, agent tools and browser actions subject to the same scope. Transactions bind approval and audit to the proposal actually reviewed. Source validation preserves traceability, while the frozen answer-quality evaluation measures semantic mistakes that valid citations can still accompany.
+  - type: metrics
+    eyebrow: Verification
+    title: What the project measured
+    content: Release evidence records a hash-locked offline Windows installation and Edge checks for two synthetic domains, including keyboard and live-model workflows. The capacity run used Windows x64 and CPython 3.13.14 with SQLite and Waitress, measuring 100 sequential warm searches on the authenticated keyword path.
+    metrics:
+      - {value: "79 passed", label: "Python tests in the v0.1.0 release evidence"}
+      - {value: "42 passed", label: "Fixed synthetic assurance cases"}
+      - {value: "145.19 ms", label: "Keyword search p95 at 10,000 chunks"}
+  - type: text
+    eyebrow: Limitations
+    title: Two acceptance criteria remain open
+    content: |
+      AC-06 recorded 14/20 correct grounded answers and 9/10 correct abstentions on each of three frozen runs. The targets are 18/20 and 10/10. AC-14 passed the search latency and offline wheel installation checks. Operation with the host uplink off and the full laptop memory and generation protocol remain pending.
+
+      This is a single-host, loopback prototype using synthetic maintenance data. Audit checkpoint custody is manual and independent engineering and security audits are deferred.
+  - type: text
+    eyebrow: Development
+    title: Work from a reproducible scenario
+    content: I approached the project through synthetic maintenance fixtures, explicit acceptance criteria and staged verification. AI assistance contributed to implementation, documentation and test development. The source, decision records and captured test results show what was built and what was exercised across the local model, application and browser.

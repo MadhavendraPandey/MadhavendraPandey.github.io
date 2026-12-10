@@ -70,6 +70,8 @@ class Project(BaseModel):
     summary: str = Field(min_length=1)
     stack: list[str] = Field(default_factory=list)
     github: str = ""
+    website: str = ""
+    demo: str = ""
     privacy: str = ""
     edge_addons: str = ""
     firefox_addons: str = ""
@@ -78,7 +80,7 @@ class Project(BaseModel):
     sections: list[Section] = Field(default_factory=list)
     pet: PetDialogue = Field(default_factory=PetDialogue)
 
-    _urls = field_validator("github", "edge_addons", "firefox_addons", "hero_image")(safe_url)
+    _urls = field_validator("github", "website", "demo", "edge_addons", "firefox_addons", "hero_image")(safe_url)
     _page_urls = field_validator("privacy")(safe_page_url)
 
     @model_validator(mode="after")

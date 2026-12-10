@@ -100,7 +100,8 @@ class PortfolioTests(unittest.TestCase):
                     self.assertIn('custom project detail', response.text)
 
     def test_unsafe_urls_and_missing_alt_fail(self):
-        for changes in [{"github": "javascript:alert(1)"}, {"hero_image": "/static/a.webp"},
+        for changes in [{"github": "javascript:alert(1)"}, {"website": "//example.com/"},
+                        {"demo": "javascript:alert(1)"}, {"hero_image": "/static/a.webp"},
                         {"sections": [{"type": "gallery", "images": [{"src": "/static/a.webp", "alt": ""}]}]},
                         {"sections": [{"type": "text"}]}]:
             with self.subTest(changes=changes), tempfile.TemporaryDirectory() as folder:
